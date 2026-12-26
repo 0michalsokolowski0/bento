@@ -289,7 +289,7 @@ func (u *UI) rowContent(gtx layout.Context, pane core.Pane, ag core.Agent, s *ui
 				}
 				draw := func(gtx layout.Context) layout.Dimensions {
 					if a.Busy {
-						return u.busyFace(gtx, btn, a.Id, label, a.Primary, kit.ButtonSmall)
+						return u.busyFace(gtx, btn, a.Id, label, a.Primary, kit.ButtonSmall, layout.SpaceEnd)
 					}
 					return u.SmallButton(gtx, btn, a.Id, label, a.Primary)
 				}

@@ -444,6 +444,7 @@ type Host interface {
 	UseBorrows(it core.ApprovalItem) []uiview.MergeLine
 	WarningTriangle(gtx layout.Context, size int) layout.Dimensions
 	WhereWorkCanGo(gtx layout.Context, card core.ApprovalCard, row core.ApprovalItem, r *uiview.ApprovalRow, fold *uiview.FactsFold, id string, sheet bool) layout.Dimensions
+	WideBusyButton(gtx layout.Context, c *widget.Clickable, id string, label string) layout.Dimensions
 	WideButton(gtx layout.Context, c *widget.Clickable, id string, label string, primary bool, why string) layout.Dimensions
 	WithMacValues(sp core.Space, s *spacesettings.Space) *spacesettings.Space
 	WithProposal(fn func())

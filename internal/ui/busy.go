@@ -91,14 +91,19 @@ func (u *UI) BusyButton(gtx layout.Context, c *widget.Clickable, id, label strin
 	if !busy {
 		return u.Button(gtx, c, id, label, primary)
 	}
-	return u.busyFace(gtx, c, id, label, primary, kit.ButtonRegular)
+	return u.busyFace(gtx, c, id, label, primary, kit.ButtonRegular, layout.SpaceEnd)
+}
+
+func (u *UI) WideBusyButton(gtx layout.Context, c *widget.Clickable, id, label string) layout.Dimensions {
+	gtx.Constraints.Min.X = gtx.Constraints.Max.X
+	return u.busyFace(gtx, c, id, label, false, kit.ButtonRegular, layout.SpaceSides)
 }
 
 func (u *UI) SmallBusyButton(gtx layout.Context, c *widget.Clickable, id, label string) layout.Dimensions {
-	return u.busyFace(gtx, c, id, label, false, kit.ButtonSmall)
+	return u.busyFace(gtx, c, id, label, false, kit.ButtonSmall, layout.SpaceEnd)
 }
 
-func (u *UI) busyFace(gtx layout.Context, c *widget.Clickable, id, label string, primary bool, size kit.ButtonSize) layout.Dimensions {
+func (u *UI) busyFace(gtx layout.Context, c *widget.Clickable, id, label string, primary bool, size kit.ButtonSize, spacing layout.Spacing) layout.Dimensions {
 	return c.Layout(gtx, kit.Labelled(id+":busy", func(gtx layout.Context) layout.Dimensions {
 		return layout.Background{}.Layout(gtx,
 			func(gtx layout.Context) layout.Dimensions {
@@ -117,9 +122,9 @@ func (u *UI) busyFace(gtx layout.Context, c *widget.Clickable, id, label string,
 					in.Left -= theme.PadSmall
 				}
 				return in.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
-					return layout.Flex{Axis: layout.Horizontal, Alignment: layout.Middle}.Layout(gtx,
+					return layout.Flex{Axis: layout.Horizontal, Alignment: layout.Middle, Spacing: spacing}.Layout(gtx,
 						layout.Rigid(spin),
-						kit.Hspace(6),
+						kit.Hspace(uiview.BusyButtonGap),
 						layout.Rigid(u.Label(theme.FontUIMedium, kit.ButtonText(size), colour, label).Layout),
 					)
 				})
